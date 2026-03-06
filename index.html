@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Damien Christian Heiser | Not a Square</title>
+<meta name="description" content="Systems Architect, AI Engineering Methodologist, Pleasure-Derived Creation. Building the infrastructure for augmented human creation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DAMIENHEISER.COM — NOT A SQUARE
+   Zero 90-degree angles. Organic. Fluid. Alive.
+   ============================================================ */
+
+:root {
+  --bg-deep: #0a0a12;
+  --bg-mid: #12121f;
+  --accent-warm: #e17055;
+  --accent-cool: #6c5ce7;
+  --accent-gold: #f0c27f;
+  --accent-teal: #4ecdc4;
+  --text-primary: #e8e6e3;
+  --text-muted: #9b97a0;
+  --text-bright: #ffffff;
+  --blob-1: rgba(108, 92, 231, 0.12);
+  --blob-2: rgba(225, 112, 85, 0.10);
+  --blob-3: rgba(78, 205, 196, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ============================================================
+   GLOBAL: Obliterate all right angles
+   ============================================================ */
+*, *::before, *::after {
+  border-radius: 0; /* reset then override everything */
+}
+
+/* ============================================================
+   BLOB BACKGROUND — Floating organic shapes
+   ============================================================ */
+.blob-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   CURSOR FOLLOWER
+   ============================================================ */
+.cursor-glow {
+  position: fixed;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108,92,231,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease-out;
+}
+
+/* ============================================================
+   NAVIGATION — Floating pill
+   ============================================================ */
+.nav-pill {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  background: rgba(18, 18, 31, 0.85);
+  backdrop-filter: blur(20px);
+  border-radius: 999px;
+  border: 1px solid rgba(108, 92, 231, 0.2);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-pill:hover {
+  border-color: rgba(108, 92, 231, 0.5);
+  box-shadow: 0 8px 32px rgba(108, 92, 231, 0.15);
+}
+
+.nav-pill a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.nav-pill a:hover, .nav-pill a.active {
+  color: var(--text-bright);
+  background: rgba(108, 92, 231, 0.2);
+}
+
+/* ============================================================
+   SECTIONS — All use organic shapes
+   ============================================================ */
+section {
+  position: relative;
+  z-index: 2;
+  padding: 120px 0;
+  overflow: hidden;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ============================================================
+   HERO — Dramatic entrance
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-name {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 0.95;
+  background: linear-gradient(135deg, var(--text-bright) 0%, var(--accent-cool) 50%, var(--accent-warm) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 6s ease infinite;
+  margin-bottom: 24px;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-tagline {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.5;
+}
+
+.hero-roles {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.role-chip {
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-muted);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: default;
+}
+
+.role-chip:hover {
+  border-color: var(--accent-cool);
+  color: var(--text-bright);
+  background: rgba(108, 92, 231, 0.1);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(108, 92, 231, 0.2);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: bobFloat 2s ease-in-out infinite;
+}
+
+.scroll-hint-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--accent-cool), transparent);
+  border-radius: 999px;
+}
+
+@keyframes bobFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ============================================================
+   MANIFESTO — The "not a square" statement
+   ============================================================ */
+.manifesto {
+  text-align: center;
+  padding: 160px 0;
+}
+
+.manifesto-text {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--text-primary);
+  max-width: 800px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.manifesto-text.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.manifesto-text em {
+  color: var(--accent-warm);
+  font-style: italic;
+}
+
+.manifesto-text strong {
+  color: var(--accent-cool);
+  font-weight: 600;
+}
+
+/* ============================================================
+   ECOSYSTEM — The three products
+   ============================================================ */
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-top: 60px;
+}
+
+.eco-card {
+  position: relative;
+  padding: 40px 32px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 32px;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: default;
+}
+
+.eco-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(from 0deg, transparent, var(--card-accent), transparent 40%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: cardSpin 8s linear infinite paused;
+}
+
+.eco-card:hover::before {
+  opacity: 0.06;
+  animation-play-state: running;
+}
+
+@keyframes cardSpin {
+  to { transform: rotate(360deg); }
+}
+
+.eco-card:hover {
+  border-color: rgba(255,255,255,0.12);
+  transform: translateY(-6px) rotate(-0.5deg);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.eco-card-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.eco-icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.eco-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-bright);
+}
+
+.eco-subtitle {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.eco-desc {
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.eco-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.eco-tag {
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   SECTION HEADERS
+   ============================================================ */
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-cool);
+  margin-bottom: 12px;
+}
+
+.section-heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--text-bright);
+  margin-bottom: 16px;
+}
+
+.section-subheading {
+  font-family: 'Crimson Pro', serif;
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text-muted);
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   CAREER TIMELINE — Organic flowing path
+   ============================================================ */
+.timeline {
+  position: relative;
+  margin-top: 60px;
+  padding-left: 60px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--accent-cool) 10%,
+    var(--accent-warm) 50%,
+    var(--accent-teal) 90%,
+    transparent
+  );
+  border-radius: 999px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -48px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-cool);
+  background: var(--bg-deep);
+  transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--accent-cool);
+  box-shadow: 0 0 20px rgba(108, 92, 231, 0.4);
+  transform: scale(1.3);
+}
+
+.timeline-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-warm);
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.timeline-role {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin-bottom: 2px;
+}
+
+.timeline-company {
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.timeline-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+
+.timeline-highlight {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 8px;
+  margin-right: 6px;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   SKILLS — Floating organic bubbles
+   ============================================================ */
+.skills-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.skill-bubble {
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: var(--text-muted);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: default;
+  animation: floatBubble var(--float-duration, 6s) ease-in-out var(--float-delay, 0s) infinite;
+}
+
+@keyframes floatBubble {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-6px) rotate(1deg); }
+  66% { transform: translateY(3px) rotate(-0.5deg); }
+}
+
+.skill-bubble:hover {
+  border-color: var(--accent-cool);
+  color: var(--text-bright);
+  background: rgba(108, 92, 231, 0.12);
+  transform: scale(1.1) translateY(-4px) !important;
+  box-shadow: 0 8px 24px rgba(108, 92, 231, 0.2);
+}
+
+.skill-bubble.hot {
+  border-color: rgba(225, 112, 85, 0.3);
+  color: var(--accent-warm);
+}
+
+.skill-bubble.cool {
+  border-color: rgba(108, 92, 231, 0.2);
+  color: var(--accent-cool);
+}
+
+.skill-bubble.teal {
+  border-color: rgba(78, 205, 196, 0.2);
+  color: var(--accent-teal);
+}
+
+/* ============================================================
+   PROJECTS — Hex-style grid
+   ============================================================ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.project-card {
+  padding: 32px 28px;
+  background: rgba(255,255,255,0.015);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 28px;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  top: -1px; right: -1px; bottom: -1px; left: -1px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--card-glow, rgba(108,92,231,0.15)), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.project-card:hover::after { opacity: 1; }
+
+.project-card:hover {
+  border-color: rgba(255,255,255,0.1);
+  transform: translateY(-4px) rotate(-0.3deg);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+}
+
+.project-card-inner { position: relative; z-index: 1; }
+
+.project-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+
+.project-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin-bottom: 4px;
+}
+
+.project-type {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.project-desc {
+  font-family: 'Crimson Pro', serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-tech span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   PHILOSOPHY — Big quote section
+   ============================================================ */
+.philosophy {
+  text-align: center;
+  padding: 180px 0;
+  position: relative;
+}
+
+.philosophy-quote {
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text-primary);
+  max-width: 750px;
+  margin: 0 auto 24px;
+}
+
+.philosophy-source {
+  font-size: 14px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   CONTACT / FOOTER — Organic closing
+   ============================================================ */
+.contact-section {
+  text-align: center;
+  padding: 120px 0 80px;
+}
+
+.contact-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.02);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-link:hover {
+  border-color: var(--accent-cool);
+  color: var(--text-bright);
+  background: rgba(108, 92, 231, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(108, 92, 231, 0.15);
+}
+
+.signoff {
+  margin-top: 80px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--accent-warm);
+  letter-spacing: 1px;
+}
+
+.location {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   WAVE DIVIDERS — Organic section separators
+   ============================================================ */
+.wave-divider {
+  width: 100%;
+  height: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.wave-divider svg {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================
+   SCROLL REVEAL ANIMATION
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .nav-pill {
+    padding: 6px 8px;
+    gap: 2px;
+  }
+  .nav-pill a {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+  .section-inner { padding: 0 24px; }
+  .hero { padding: 0 20px; }
+  .hero-roles { gap: 8px; }
+  .role-chip { font-size: 12px; padding: 8px 16px; }
+  .timeline { padding-left: 40px; }
+  .timeline::before { left: 10px; }
+  .timeline-dot { left: -38px; }
+  .ecosystem-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   ORGANIC DIVIDER SHAPES
+   ============================================================ */
+.organic-divider {
+  width: 100%;
+  height: 120px;
+  position: relative;
+  z-index: 2;
+}
+
+.organic-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR GLOW -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- BLOB BACKGROUND -->
+<canvas class="blob-canvas" id="blobCanvas"></canvas>
+
+<!-- NAVIGATION -->
+<nav class="nav-pill">
+  <a href="#hero" class="active">Home</a>
+  <a href="#ecosystem">Building</a>
+  <a href="#career">Career</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <h1 class="hero-name">Damien<br>Heiser</h1>
+    <p class="hero-tagline">I build AI systems, engineering methods, and the occasional fragrance. The through-line is pleasure.</p>
+    <div class="hero-roles">
+      <span class="role-chip">Synthaer.ai</span>
+      <span class="role-chip">Hedonistic IO</span>
+      <span class="role-chip">arf.io</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-hint-line"></div>
+    not a square
+  </div>
+</section>
+
+<!-- ==================== MANIFESTO ==================== -->
+<section class="manifesto" id="manifesto">
+  <div class="section-inner">
+    <p class="manifesto-text">
+      I believe the best work comes from people who are <em>enjoying the work</em>.
+      That rigor does not require misery. That <strong>structure should serve flow</strong>,
+      not oppose it. That the purpose of methodology is to <em>remove obstacles to joy</em>,
+      not to replace joy with compliance.
+    </p>
+  </div>
+</section>
+
+<!-- ORGANIC WAVE -->
+<div class="organic-divider">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z" fill="rgba(108,92,231,0.03)"/>
+  </svg>
+</div>
+
+<!-- ==================== ECOSYSTEM ==================== -->
+<section id="ecosystem">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">What I'm Building</span>
+      <h2 class="section-heading">The Ecosystem</h2>
+      <p class="section-subheading">Three things I couldn't find, so I'm building them.</p>
+    </div>
+
+    <div class="ecosystem-grid">
+      <div class="eco-card reveal reveal-delay-1" style="--card-accent: var(--accent-cool);">
+        <div class="eco-card-inner">
+          <span class="eco-icon">⚡</span>
+          <h3 class="eco-title">Hedonistic Engineering Method</h3>
+          <p class="eco-subtitle">AI-Native Methodology</p>
+          <p class="eco-desc">An opinionated, humanistic methodology for multi-agent workflows. 14 profiles. A full creation lifecycle. Agent governance via Cadres. Runs across Claude, Codex, Gemini, and everything else worth running.</p>
+          <div class="eco-tags">
+            <span class="eco-tag">Open Source</span>
+            <span class="eco-tag">Multi-Engine</span>
+            <span class="eco-tag">Humanistic</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="eco-card reveal reveal-delay-2" style="--card-accent: var(--accent-warm);">
+        <div class="eco-card-inner">
+          <span class="eco-icon">🎼</span>
+          <h3 class="eco-title">Partitura</h3>
+          <p class="eco-subtitle">AI Agent Orchestration</p>
+          <p class="eco-desc">The conductor's podium for AI-assisted development. You run a dozen AI agents at once; Partitura shows you what every one of them is doing and why. Like a musical score showing every instrument's part. The human stays the composer.</p>
+          <div class="eco-tags">
+            <span class="eco-tag">Orchestration</span>
+            <span class="eco-tag">Multi-Agent</span>
+            <span class="eco-tag">Traceability</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="eco-card reveal reveal-delay-3" style="--card-accent: var(--accent-teal);">
+        <div class="eco-card-inner">
+          <span class="eco-icon">🔮</span>
+          <h3 class="eco-title">Resonance Knowledge Trust</h3>
+          <p class="eco-subtitle">Multi-Agent Knowledge Network</p>
+          <p class="eco-desc">A persistent knowledge platform where AI agents build, share, and validate knowledge across sessions. Knowledge that matures, agents that build trust, and memory that decays like it should. 48 MCP tools and a semantic search that actually works.</p>
+          <div class="eco-tags">
+            <span class="eco-tag">Knowledge Maturation</span>
+            <span class="eco-tag">Trust Networks</span>
+            <span class="eco-tag">MCP</span>
+            <span class="eco-tag">pgvector</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIC WAVE -->
+<div class="organic-divider">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0,80 C360,20 720,100 1080,40 C1260,10 1380,70 1440,50 L1440,120 L0,120 Z" fill="rgba(225,112,85,0.03)"/>
+  </svg>
+</div>
+
+<!-- ==================== CAREER ==================== -->
+<section id="career">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">The Arc</span>
+      <h2 class="section-heading">Career</h2>
+      <p class="section-subheading">Twenty years from knowledge platforms to AI orchestration, with a detour through a Russian bathhouse.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color: var(--accent-teal);"></div>
+        <div class="timeline-date">2023 / Present</div>
+        <div class="timeline-role">Founder & Principal</div>
+        <div class="timeline-company">Synthaer.ai / arf.io / Hedonistic IO</div>
+        <div class="timeline-desc">Building the AI product ecosystem: HEM methodology, Partitura orchestration, Resonance Knowledge Trust. Simultaneously founded a luxury fragrance house and led immersive aromatherapy sessions at San Francisco's premier bathhouse.</div>
+        <span class="timeline-highlight">AI Orchestration</span>
+        <span class="timeline-highlight">Knowledge Trust</span>
+        <span class="timeline-highlight">Fragrance</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color: var(--accent-warm);"></div>
+        <div class="timeline-date">2020 / 2023</div>
+        <div class="timeline-role">Revenue Business Systems Development Lead</div>
+        <div class="timeline-company">Asana, San Francisco</div>
+        <div class="timeline-desc">Solution architecture for revenue systems. Stood up CI/CD that cut deploys by 80%, migrated 450M+ billing records, and built Asana's first dedicated Salesforce dev team from scratch.</div>
+        <span class="timeline-highlight">450M+ Records</span>
+        <span class="timeline-highlight">CI/CD</span>
+        <span class="timeline-highlight">CPQ</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color: var(--accent-cool);"></div>
+        <div class="timeline-date">2015 / 2020</div>
+        <div class="timeline-role">Lead Salesforce Systems Architect</div>
+        <div class="timeline-company">Burning Man Project, San Francisco & Black Rock City</div>
+        <div class="timeline-desc">Systems architect for the largest ephemeral city on Earth. CRM and city-operations infrastructure for 80,000 participants. Grants management, GIS integration, field-service apps, and multilingual digital service delivery.</div>
+        <span class="timeline-highlight">80K Users</span>
+        <span class="timeline-highlight">$1.3M Grants</span>
+        <span class="timeline-highlight">GIS</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color: var(--accent-gold);"></div>
+        <div class="timeline-date">2009 / 2015</div>
+        <div class="timeline-role">Senior Consultant</div>
+        <div class="timeline-company">Salesforce.com & Vertiba</div>
+        <div class="timeline-desc">SME on Customer Service, Support, and Salesforce Knowledge. Oversaw the largest Knowledge implementation of its time: 1.5M contacts/day, 80,000 CSRs. Government and nonprofit consulting.</div>
+        <span class="timeline-highlight">1.5M Contacts/Day</span>
+        <span class="timeline-highlight">Knowledge SME</span>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="border-color: var(--text-muted);"></div>
+        <div class="timeline-date">2000 / 2008</div>
+        <div class="timeline-role">TPM → Systems Engineer → Knowledge Lead</div>
+        <div class="timeline-company">AT&T / Comcast Corporation</div>
+        <div class="timeline-desc">Managed 30,000-document knowledge base across 5 divisions. Deployed to 30K CSRs and 15K field technicians. Pioneered social media customer service. 98% QA score. Where it all started.</div>
+        <span class="timeline-highlight">30K Docs</span>
+        <span class="timeline-highlight">$1M Budget</span>
+        <span class="timeline-highlight">98% QA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIC WAVE -->
+<div class="organic-divider">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0,40 C180,100 360,20 540,80 C720,140 900,0 1080,60 C1260,120 1380,30 1440,70 L1440,120 L0,120 Z" fill="rgba(78,205,196,0.03)"/>
+  </svg>
+</div>
+
+<!-- ==================== SKILLS ==================== -->
+<section id="skills">
+  <div class="section-inner" style="text-align: center;">
+    <div class="reveal">
+      <span class="section-label">Toolkit</span>
+      <h2 class="section-heading">What I Work With</h2>
+    </div>
+
+    <div class="skills-cloud">
+      <!-- AI -->
+      <span class="skill-bubble cool" style="--float-duration:5s;--float-delay:0s;">Prompt Engineering</span>
+      <span class="skill-bubble cool" style="--float-duration:7s;--float-delay:0.3s;">Multi-Agent Orchestration</span>
+      <span class="skill-bubble cool" style="--float-duration:6s;--float-delay:0.6s;">Claude</span>
+      <span class="skill-bubble cool" style="--float-duration:5.5s;--float-delay:0.1s;">Codex</span>
+      <span class="skill-bubble cool" style="--float-duration:6.5s;--float-delay:0.4s;">Gemini</span>
+      <span class="skill-bubble cool" style="--float-duration:5.8s;--float-delay:0.8s;">Ollama</span>
+      <span class="skill-bubble cool" style="--float-duration:7.2s;--float-delay:0.2s;">MCP Protocol</span>
+      <!-- Languages -->
+      <span class="skill-bubble hot" style="--float-duration:6.3s;--float-delay:0.5s;">TypeScript</span>
+      <span class="skill-bubble hot" style="--float-duration:5.7s;--float-delay:0.7s;">Rust</span>
+      <span class="skill-bubble hot" style="--float-duration:6.8s;--float-delay:0.9s;">Go</span>
+      <span class="skill-bubble hot" style="--float-duration:5.4s;--float-delay:0.2s;">Python</span>
+      <span class="skill-bubble hot" style="--float-duration:7.1s;--float-delay:0.6s;">Swift</span>
+      <span class="skill-bubble hot" style="--float-duration:6.1s;--float-delay:0.3s;">JavaScript</span>
+      <span class="skill-bubble hot" style="--float-duration:5.8s;--float-delay:0.5s;">Apex</span>
+      <span class="skill-bubble hot" style="--float-duration:6.5s;--float-delay:0.1s;">SQL</span>
+      <!-- Platforms -->
+      <span class="skill-bubble teal" style="--float-duration:5.9s;--float-delay:0.4s;">Node.js</span>
+      <span class="skill-bubble teal" style="--float-duration:6.6s;--float-delay:0.1s;">React</span>
+      <span class="skill-bubble teal" style="--float-duration:5.3s;--float-delay:0.8s;">PostgreSQL</span>
+      <span class="skill-bubble teal" style="--float-duration:7.3s;--float-delay:0.5s;">pgvector</span>
+      <span class="skill-bubble teal" style="--float-duration:6.4s;--float-delay:0.7s;">Docker</span>
+      <span class="skill-bubble teal" style="--float-duration:5.6s;--float-delay:0.2s;">Redis</span>
+      <!-- CRM -->
+      <span class="skill-bubble" style="--float-duration:6.7s;--float-delay:0.6s;">Salesforce</span>
+      <span class="skill-bubble" style="--float-duration:5.2s;--float-delay:0.3s;">Service Cloud</span>
+      <span class="skill-bubble" style="--float-duration:7.4s;--float-delay:0.9s;">MuleSoft</span>
+      <span class="skill-bubble" style="--float-duration:6.2s;--float-delay:0.1s;">ESRI ArcGIS</span>
+      <!-- Hardware & Infra -->
+      <span class="skill-bubble hot" style="--float-duration:5.1s;--float-delay:0.4s;">ESP32</span>
+      <span class="skill-bubble hot" style="--float-duration:6.9s;--float-delay:0.7s;">Victron VE.Bus</span>
+      <span class="skill-bubble hot" style="--float-duration:5.8s;--float-delay:0.3s;">Modbus RTU/TCP</span>
+      <span class="skill-bubble hot" style="--float-duration:6.2s;--float-delay:0.6s;">CAN Bus</span>
+      <span class="skill-bubble teal" style="--float-duration:7.5s;--float-delay:0.5s;">Solar + Battery</span>
+      <span class="skill-bubble teal" style="--float-duration:5.5s;--float-delay:0.8s;">Proxmox</span>
+      <!-- Security -->
+      <span class="skill-bubble" style="--float-duration:6.4s;--float-delay:0.2s;">FIDO2/WebAuthn</span>
+      <span class="skill-bubble" style="--float-duration:5.9s;--float-delay:0.7s;">Post-Quantum Crypto</span>
+      <span class="skill-bubble" style="--float-duration:7.2s;--float-delay:0.4s;">Zero-Trust Networking</span>
+      <span class="skill-bubble" style="--float-duration:6.6s;--float-delay:0.9s;">FUSE Filesystems</span>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIC WAVE -->
+<div class="organic-divider">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0,50 C200,100 400,10 600,70 C800,130 1000,20 1200,80 C1350,110 1420,40 1440,60 L1440,120 L0,120 Z" fill="rgba(108,92,231,0.03)"/>
+  </svg>
+</div>
+
+<!-- ==================== PROJECTS ==================== -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Also Building</span>
+      <h2 class="section-heading">Projects</h2>
+      <p class="section-subheading">Systems that don't exist yet, so I'm making them.</p>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card reveal reveal-delay-1" style="--card-glow: rgba(240,194,127,0.15);">
+        <div class="project-card-inner">
+          <span class="project-icon">☀️</span>
+          <h3 class="project-name">HELIOS Energy Manager</h3>
+          <p class="project-type">Renewable Energy Integration</p>
+          <p class="project-desc">Energy management for hardware that was never meant to talk to each other. PID-controlled zero-grid power across Victron, Shelly, and Renogy gear. Runs as a 7MB binary on an OpenWRT router. Built for integrators, DIYers, and anyone tired of vendor lock-in.</p>
+          <div class="project-tech">
+            <span>Go</span><span>React</span><span>Modbus RTU/TCP</span><span>MQTT</span><span>Victron</span><span>OpenWRT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2" style="--card-glow: rgba(225,112,85,0.15);">
+        <div class="project-card-inner">
+          <span class="project-icon">🔐</span>
+          <h3 class="project-name">tgcryptfs</h3>
+          <p class="project-type">Post-Quantum Encrypted Cloud Storage</p>
+          <p class="project-desc">FUSE filesystem using Telegram's unlimited Saved Messages as encrypted block storage. XChaCha20-Poly1305 + ML-KEM-768 post-quantum key exchange. Opaque SQLite schema, content-addressable dedup via BLAKE3, forward secrecy with epoch key rotation, multi-user sharing, and a deadman switch. 471 tests. 21-endpoint REST API.</p>
+          <div class="project-tech">
+            <span>Rust</span><span>FUSE</span><span>ML-KEM-768</span><span>XChaCha20</span><span>Telegram MTProto</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3" style="--card-glow: rgba(78,205,196,0.15);">
+        <div class="project-card-inner">
+          <span class="project-icon">🔑</span>
+          <h3 class="project-name">FIDO2 Universal Auth Suite</h3>
+          <p class="project-type">Hardware Security Key Management</p>
+          <p class="project-desc">Full FIDO2/WebAuthn stack: CLI, local auth daemon, federated remote auth. Hardware key management the way it should work: PIV, TOTP/HOTP, SSH agent, FIDO2-backed encryption. mTLS federation with audit logging.</p>
+          <div class="project-tech">
+            <span>Rust</span><span>FIDO2</span><span>WebAuthn</span><span>PIV</span><span>CTAP2</span><span>mTLS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1" style="--card-glow: rgba(108,92,231,0.12);">
+        <div class="project-card-inner">
+          <span class="project-icon">🚗</span>
+          <h3 class="project-name">BMW i3 CAN Bus</h3>
+          <p class="project-type">Vehicle Diagnostics & Security Research</p>
+          <p class="project-desc">Complete OBD-II and UDS signal set definitions for BMW i3 (2014-2019). D-CAN, BMW-FAST, and KWP-2000 protocol support for real-time vehicle telemetry, diagnostics, and reverse engineering over CAN bus.</p>
+          <div class="project-tech">
+            <span>CAN Bus</span><span>OBD-II</span><span>UDS</span><span>.NET</span><span>YAML</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2" style="--card-glow: rgba(240,194,127,0.12);">
+        <div class="project-card-inner">
+          <span class="project-icon">🖥️</span>
+          <h3 class="project-name">MacGuts</h3>
+          <p class="project-type">macOS System Inspector</p>
+          <p class="project-desc">Native SwiftUI app for deep macOS inspection. Browse defaults domains, edit plist values, network quality tests, Gatekeeper/SIP status, disk inspection. Because sometimes you need to see inside.</p>
+          <div class="project-tech">
+            <span>Swift</span><span>SwiftUI</span><span>macOS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3" style="--card-glow: rgba(78,205,196,0.12);">
+        <div class="project-card-inner">
+          <span class="project-icon">🌐</span>
+          <h3 class="project-name">OPNsense Modernization</h3>
+          <p class="project-type">Next-Gen Firewall UI</p>
+          <p class="project-desc">Modern React/TypeScript replacement for the OPNsense web interface. Because firewall management shouldn't look like it was designed in 2004.</p>
+          <div class="project-tech">
+            <span>React</span><span>TypeScript</span><span>Tailwind</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PHILOSOPHY ==================== -->
+<section class="philosophy">
+  <div class="section-inner">
+    <p class="philosophy-quote reveal">
+      "Hedonistic Engineering is pleasure-derived creation. The radical, Epicurean assertion that the best work comes from people who are enjoying the work. That experimentation is not a risk to be managed but a wellspring to be protected."
+    </p>
+    <p class="philosophy-source reveal reveal-delay-1">// The Hedonistic Engineering Manifesto</p>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <span class="section-label">Let's Talk</span>
+      <h2 class="section-heading">Get In Touch</h2>
+    </div>
+
+    <div class="contact-links reveal reveal-delay-1">
+      <a href="mailto:dheiser@gmail.com" class="contact-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+        dheiser@gmail.com
+      </a>
+      <a href="https://synthaer.ai" class="contact-link" target="_blank">Synthaer.ai</a>
+      <a href="https://hedonistic.io" class="contact-link" target="_blank">Hedonistic IO</a>
+      <a href="https://github.com/damienheiser" class="contact-link" target="_blank">GitHub</a>
+    </div>
+
+    <p class="signoff reveal reveal-delay-2">Pleasure Always.</p>
+    <p class="location reveal reveal-delay-3">San Pablo, California</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+// ── Cursor Glow ──────────────────────────────────────────────
+const glow = document.getElementById('cursorGlow');
+let mouseX = 0, mouseY = 0;
+let glowX = 0, glowY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animateGlow() {
+  glowX += (mouseX - glowX) * 0.08;
+  glowY += (mouseY - glowY) * 0.08;
+  glow.style.left = glowX + 'px';
+  glow.style.top = glowY + 'px';
+  requestAnimationFrame(animateGlow);
+}
+animateGlow();
+
+// ── Blob Background ─────────────────────────────────────────
+const canvas = document.getElementById('blobCanvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Blob {
+  constructor(x, y, r, color, speed) {
+    this.x = x; this.y = y; this.r = r;
+    this.color = color; this.speed = speed;
+    this.angle = Math.random() * Math.PI * 2;
+    this.vx = Math.cos(this.angle) * speed;
+    this.vy = Math.sin(this.angle) * speed;
+    this.phase = Math.random() * Math.PI * 2;
+  }
+  update(t) {
+    this.x += this.vx;
+    this.y += this.vy;
+    // Bounce softly
+    if (this.x < -this.r) this.x = W + this.r;
+    if (this.x > W + this.r) this.x = -this.r;
+    if (this.y < -this.r) this.y = H + this.r;
+    if (this.y > H + this.r) this.y = -this.r;
+    // Breathe
+    const breathe = 1 + Math.sin(t * 0.001 + this.phase) * 0.15;
+    return breathe;
+  }
+  draw(t) {
+    const breathe = this.update(t);
+    const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.r * breathe);
+    grad.addColorStop(0, this.color);
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r * breathe, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+const blobs = [
+  new Blob(W * 0.3, H * 0.3, 300, 'rgba(108,92,231,0.06)', 0.3),
+  new Blob(W * 0.7, H * 0.6, 350, 'rgba(225,112,85,0.05)', 0.25),
+  new Blob(W * 0.5, H * 0.8, 280, 'rgba(78,205,196,0.04)', 0.35),
+  new Blob(W * 0.2, H * 0.7, 200, 'rgba(240,194,127,0.04)', 0.2),
+  new Blob(W * 0.8, H * 0.2, 260, 'rgba(108,92,231,0.04)', 0.28),
+];
+
+function drawBlobs(t) {
+  ctx.clearRect(0, 0, W, H);
+  blobs.forEach(b => b.draw(t));
+  requestAnimationFrame(drawBlobs);
+}
+requestAnimationFrame(drawBlobs);
+
+// ── Scroll Reveal ────────────────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal, .manifesto-text, .timeline-item');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+// ── Nav Active State ─────────────────────────────────────────
+const navLinks = document.querySelectorAll('.nav-pill a');
+const sections = document.querySelectorAll('section[id]');
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-pill a[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(s => navObserver.observe(s));
+
+// ── Smooth scroll for nav ────────────────────────────────────
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ── Parallax hero name on scroll ─────────────────────────────
+const heroName = document.querySelector('.hero-name');
+const heroTagline = document.querySelector('.hero-tagline');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y < window.innerHeight) {
+    const factor = y / window.innerHeight;
+    heroName.style.transform = `translateY(${y * 0.3}px) scale(${1 - factor * 0.15})`;
+    heroName.style.opacity = 1 - factor * 1.2;
+    heroTagline.style.transform = `translateY(${y * 0.15}px)`;
+    heroTagline.style.opacity = 1 - factor * 1.5;
+  }
+});
+
+// ── Tilt effect on eco cards ─────────────────────────────────
+document.querySelectorAll('.eco-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `translateY(-6px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+</script>
+
+</body>
+</html>
